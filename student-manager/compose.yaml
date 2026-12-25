@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: student_manager
+      MYSQL_USER: student_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:-local_demo_4539}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_7214}
+    volumes:
+      - records:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      DB_HOST: db
+      DB_NAME: student_manager
+      DB_USER: student_app
+      DB_PASSWORD: ${DB_PASSWORD:-local_demo_4539}
+      LOCAL_COMPOSE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  records:

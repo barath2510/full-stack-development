@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #202639;
+  background: #f6f7fb;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1040px, 93%);
+  margin: auto;
+}
+header,
+section {
+  background: white;
+  border-bottom: 1px solid #e4e6ed;
+}
+.brand,
+.line,
+.person,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  height: 70px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+.line {
+  justify-content: space-between;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -1px;
+  margin: 36px 0 24px;
+}
+section {
+  border: 1px solid #e4e6ed;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.tools {
+  padding: 20px;
+  flex-wrap: wrap;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #ccd1de;
+  max-width: 100%;
+}
+input[type="search"] {
+  width: 390px;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  color: #413db0;
+  font-size: 14px;
+}
+button:hover {
+  background: #f0effb;
+}
+button:disabled {
+  opacity: 0.65;
+}
+.primary,
+.remove {
+  color: white;
+  background: #4844bd;
+  padding: 11px 16px;
+}
+.primary:hover {
+  background: #36328f;
+}
+.danger,
+[role="alert"] {
+  color: #b52d45;
+}
+.remove,
+.remove:hover {
+  background: #b52d45;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 16px 20px;
+  border-top: 1px solid #ebedf3;
+  overflow-wrap: anywhere;
+  min-width: 98px;
+}
+th {
+  background: #f8f9fc;
+  font-size: 13px;
+  padding-block: 12px;
+}
+small,
+th,
+span,
+p {
+  color: #626b80;
+}
+small {
+  display: block;
+  font-size: 13px;
+}
+td:first-child {
+  min-width: 230px;
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+b {
+  background: #efedff;
+  color: #4844bd;
+  flex: 0 0 36px;
+  text-align: center;
+  line-height: 36px;
+  border-radius: 50%;
+}
+p {
+  text-align: center;
+  padding: 44px 12px;
+}
+[role="status"]:not(:empty) {
+  color: #116f53;
+  margin-bottom: 16px;
+}
+dialog {
+  width: min(430px, 94%);
+  padding: 26px;
+  border: 0;
+  color: inherit;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #17203970;
+}
+form,
+label {
+  display: grid;
+  gap: 14px;
+}
+label {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+label input,
+select {
+  font-weight: 400;
+  width: 100%;
+}
+h2 {
+  margin: 0;
+  letter-spacing: -0.6px;
+}
+footer {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+@media (max-width: 680px) {
+  thead,
+  b {
+    display: none;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  tr {
+    padding: 14px;
+    border-top: 1px solid #ebedf3;
+  }
+  td {
+    border: 0;
+    padding: 3px;
+    min-width: 0 !important;
+  }
+  td:nth-child(2)::before {
+    content: "Roll no. ";
+  }
+  td:nth-child(3)::before {
+    content: "Course · ";
+  }
+  td:nth-child(4)::before {
+    content: "Year ";
+  }
+  .tools {
+    padding: 14px;
+  }
+}
