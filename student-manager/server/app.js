@@ -17,7 +17,7 @@ export const db = mysql.createPool({
   database: env.DB_NAME,
   user: env.DB_USER,
   password: env.DB_PASSWORD,
-  connectionLimit: 8,
+  connectionLimit: 2,
   charset: "utf8mb4",
   allowPublicKeyRetrieval:
     ["127.0.0.1", "localhost", "::1"].includes(env.DB_HOST || "127.0.0.1") ||
